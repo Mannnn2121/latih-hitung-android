@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F0">
+  <title>Latih Hitung — Belajar Perkalian &amp; Berhitung</title>
+  <meta name="description" content="Program latihan berhitung interaktif yang ramah untuk semua umur. Lihat kumpulan tabel perkalian dan uji kecepatan berhitungmu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Global Header -->
+    <header class="app-header">
+      <button type="button" class="brand-btn" id="btn-brand-home" aria-label="Kembali ke Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#2E9E5B"/>
+            <path d="M11 12.5H16.5M13.75 9.75V15.25" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20.5 12.5H25.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M11.6 21.1L15.9 25.4M15.9 21.1L11.6 25.4" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="23" cy="21" r="1.4" fill="#FFFFFF"/>
+            <path d="M20.2 23.25H25.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="23" cy="25.5" r="1.4" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Latih Hitung</span>
+          <span class="brand-subtitle">Main &amp; Lancar Berhitung</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill hidden" id="btn-header-home" aria-label="Beranda">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 9.5L10 3.5L17 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 8.5V16.5H15V8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="icon-pill" id="btn-sound-toggle" aria-pressed="false" title="Matikan / nyalakan suara">
+          <svg id="icon-sound-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9.5 4.5L5.5 8H3V12H5.5L9.5 15.5V4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M13 7.5C14.1 8.6 14.1 11.4 13 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M15.4 5.2C17.8 7.6 17.8 12.4 15.4 14.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9.5 4.5L5.5 8H3V12H5.5L9.5 15.5V4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M13.5 8L17.5 12M17.5 8L13.5 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span id="label-sound-toggle">Suara</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view view-active" aria-label="Menu Utama">
+        <div class="home-intro">
+          <h1>Mau belajar apa hari ini?</h1>
+          <p>Belajar dan latih kecepatan berhitung dengan santai dan seru.</p>
+        </div>
+
+        <div class="home-grid">
+          <button type="button" class="choice-card choice-card-data" id="btn-go-data">
+            <div class="choice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="14" width="76" height="68" rx="12" fill="#FFFFFF" stroke="#1D7A85" stroke-width="3"/>
+                <rect x="26" y="25" width="56" height="12" rx="4" fill="#CBEBEF"/>
+                <rect x="26" y="45" width="24" height="9" rx="3" fill="#E8F6F7"/>
+                <rect x="56" y="45" width="26" height="9" rx="3" fill="#1D7A85" fill-opacity="0.22"/>
+                <rect x="26" y="60" width="24" height="9" rx="3" fill="#E8F6F7"/>
+                <rect x="56" y="60" width="26" height="9" rx="3" fill="#1D7A85" fill-opacity="0.22"/>
+                <circle cx="92" cy="64" r="18" fill="#1D7A85"/>
+                <text x="92" y="70" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="800">×</text>
+              </svg>
+            </div>
+            <div class="choice-body">
+              <span class="choice-tag tag-teal">Belajar</span>
+              <h2>Kumpulan Data</h2>
+              <p>Lihat tabel perkalian 1 sampai 20, atau masukkan angka berapa saja.</p>
+            </div>
+            <span class="choice-cta">Buka Tabel <span aria-hidden="true">→</span></span>
+          </button>
+
+          <button type="button" class="choice-card choice-card-test" id="btn-go-test">
+            <div class="choice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="46" y="10" width="24" height="7" rx="3.5" fill="#E07A22"/>
+                <circle cx="58" cy="52" r="32" fill="#FFFFFF" stroke="#E07A22" stroke-width="3"/>
+                <circle cx="58" cy="52" r="24" fill="#FFF3E4"/>
+                <path d="M58 34V52L70 59" stroke="#E07A22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="94" cy="28" r="14" fill="#2E9E5B"/>
+                <path d="M88 28.2L92.2 32.4L100 24.4" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="choice-body">
+              <span class="choice-tag tag-orange">Latihan</span>
+              <h2>Mulai Tes</h2>
+              <p>Pilih jenis permainan, atur waktu &amp; jumlah soal, lalu uji kecepatanmu!</p>
+            </div>
+            <span class="choice-cta">Mulai Bermain <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KUMPULAN DATA -->
+      <section id="view-data" class="view" aria-label="Kumpulan Data Perkalian">
+        <div class="view-topbar">
+          <button type="button" class="btn-back" data-nav="home">
+            <span aria-hidden="true">←</span> Kembali
+          </button>
+          <div class="view-heading">
+            <h1>Kumpulan Data Perkalian</h1>
+            <p>Tekan salah satu kotak untuk melihat perkalian 1 sampai 10.</p>
+          </div>
+        </div>
+
+        <div class="panel-card custom-lookup-card">
+          <form id="custom-table-form" class="lookup-form" novalidate>
+            <div class="lookup-input-wrap">
+              <label for="input-custom-table" class="sr-only">Masukkan angka perkalian</label>
+              <input
+                type="number"
+                id="input-custom-table"
+                class="text-input tabular"
+                min="1"
+                max="999999"
+                step="1"
+                inputmode="numeric"
+                placeholder="Masukkan angka berapa saja, misal 100..."
+              >
+            </div>
+            <button type="submit" class="btn btn-teal">Lihat Perkalian</button>
+          </form>
+          <div class="lookup-helpers">
+            <span class="helper-label">Contoh cepat:</span>
+            <button type="button" class="chip-btn" data-open-table="25">25</button>
+            <button type="button" class="chip-btn" data-open-table="50">50</button>
+            <button type="button" class="chip-btn" data-open-table="100">100</button>
+            <button type="button" class="chip-btn" data-open-table="125">125</button>
+            <span id="lookup-error" class="inline-error hidden" role="alert"></span>
+          </div>
+        </div>
+
+        <div id="data-grid" class="data-grid" aria-label="Daftar perkalian 1 sampai 20"></div>
+      </section>
+
+      <!-- VIEW 3: MULAI TES (SETUP) -->
+      <section id="view-setup" class="view" aria-label="Pengaturan Tes">
+        <div class="view-topbar">
+          <button type="button" class="btn-back" data-nav="home">
+            <span aria-hidden="true">←</span> Kembali
+          </button>
+          <div class="view-heading">
+            <h1>Atur Permainan</h1>
+            <p>Pilih jenis permainan, angka soal, waktu menjawab, dan jumlah soal.</p>
+          </div>
+        </div>
+
+        <div class="setup-stack">
+          <!-- Step 1: Game Type -->
+          <div class="panel-card">
+            <div class="step-header">
+              <span class="step-badge">1</span>
+              <div>
+                <h2>Pilih Jenis Game</h2>
+                <p>Mau latihan operasi hitung yang mana?</p>
+              </div>
+            </div>
+            <div id="game-type-grid" class="game-type-grid" role="radiogroup" aria-label="Jenis game">
+              <button type="button" class="game-card is-active" data-game="perkalian" role="radio" aria-checked="true">
+                <span class="game-symbol">×</span>
+                <span class="game-name">Perkalian</span>
+              </button>
+              <button type="button" class="game-card" data-game="penjumlahan" role="radio" aria-checked="false">
+                <span class="game-symbol">+</span>
+                <span class="game-name">Penjumlahan</span>
+              </button>
+              <button type="button" class="game-card" data-game="pengurangan" role="radio" aria-checked="false">
+                <span class="game-symbol">−</span>
+                <span class="game-name">Pengurangan</span>
+              </button>
+              <button type="button" class="game-card" data-game="pembagian" role="radio" aria-checked="false">
+                <span class="game-symbol">÷</span>
+                <span class="game-name">Pembagian</span>
+              </button>
+              <button type="button" class="game-card" data-game="campuran" role="radio" aria-checked="false">
+                <span class="game-symbol game-symbol-sm">+ − × ÷</span>
+                <span class="game-name">Campuran</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Table / Range Picker -->
+          <div class="panel-card">
+            <!-- Picker for Perkalian / Pembagian -->
+            <div id="panel-table-picker">
+              <div class="step-header step-header-split">
+                <div class="step-header-left">
+                  <span class="step-badge">2</span>
+                  <div>
+                    <h2 id="table-picker-title">Pilih Perkalian yang Masuk Soal</h2>
+                    <p>Klik kotak angka di bawah. Kotak yang dipilih akan berwarna hijau.</p>
+                  </div>
+                </div>
+                <span id="selected-count-pill" class="count-pill tabular">Dipilih: 0 perkalian</span>
+              </div>
+
+              <div class="picker-toolbar">
+                <button type="button" class="mini-btn" id="btn-select-1-5">Pilih 1–5</button>
+                <button type="button" class="mini-btn" id="btn-select-1-10">Pilih 1–10</button>
+                <button type="button" class="mini-btn mini-btn-muted" id="btn-clear-selection">Hapus Pilihan</button>
+              </div>
+
+              <div id="number-tiles-grid" class="number-tiles-grid" aria-label="Pilihan angka perkalian"></div>
+
+              <form id="add-custom-tile-form" class="add-tile-form" novalidate>
+                <label for="input-custom-tile" class="sr-only">Tambah angka kotak baru</label>
+                <input
+                  type="number"
+                  id="input-custom-tile"
+                  class="text-input tabular"
+                  min="1"
+                  max="9999"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Tambah angka lain, misal 15 atau 100"
+                >
+                <button type="submit" class="btn btn-outline-green">+ Tambah Kotak</button>
+              </form>
+              <p id="custom-tile-error" class="inline-error hidden" role="alert"></p>
+            </div>
+
+            <!-- Picker for Penjumlahan / Pengurangan / Campuran -->
+            <div id="panel-range-picker" class="hidden">
+              <div class="step-header">
+                <span class="step-badge">2</span>
+                <div>
+                  <h2 id="range-picker-title">Pilih Rentang Angka</h2>
+                  <p>Atur batas angka terbesar yang akan muncul di soal.</p>
+                </div>
+              </div>
+              <div id="range-tiles-grid" class="range-tiles-grid">
+                <button type="button" class="range-tile" data-range="10">1–10</button>
+                <button type="button" class="range-tile is-selected" data-range="20">1–20</button>
+                <button type="button" class="range-tile" data-range="50">1–50</button>
+                <button type="button" class="range-tile" data-range="100">1–100</button>
+              </div>
+              <div class="custom-inline-field">
+                <label for="input-custom-range">Batas angka sendiri:</label>
+                <input
+                  type="number"
+                  id="input-custom-range"
+                  class="text-input text-input-sm tabular"
+                  min="2"
+                  max="9999"
+                  value="20"
+                  inputmode="numeric"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Time & Count -->
+          <div class="panel-card">
+            <div class="step-header">
+              <span class="step-badge">3</span>
+              <div>
+                <h2>Waktu &amp; Jumlah Soal</h2>
+                <p>Sesuaikan tempo latihan agar terasa pas dan menyenangkan.</p>
+              </div>
+            </div>
+
+            <div class="options-grid">
+              <div class="option-group">
+                <label class="option-label" for="input-custom-time">Waktu per Soal (detik)</label>
+                <div class="pill-row" id="time-preset-row">
+                  <button type="button" class="preset-pill" data-time="3">3 dtk</button>
+                  <button type="button" class="preset-pill" data-time="5">5 dtk</button>
+                  <button type="button" class="preset-pill is-active" data-time="10">10 dtk</button>
+                  <button type="button" class="preset-pill" data-time="15">15 dtk</button>
+                  <button type="button" class="preset-pill" data-time="30">30 dtk</button>
+                </div>
+                <div class="custom-inline-field">
+                  <span>Atau atur sendiri:</span>
+                  <input type="number" id="input-custom-time" class="text-input text-input-sm tabular" min="1" max="120" value="10" inputmode="numeric">
+                  <span class="unit-label">detik</span>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <label class="option-label" for="input-custom-count">Jumlah Soal</label>
+                <div class="pill-row" id="count-preset-row">
+                  <button type="button" class="preset-pill" data-count="5">5 soal</button>
+                  <button type="button" class="preset-pill is-active" data-count="10">10 soal</button>
+                  <button type="button" class="preset-pill" data-count="15">15 soal</button>
+                  <button type="button" class="preset-pill" data-count="20">20 soal</button>
+                  <button type="button" class="preset-pill" data-count="30">30 soal</button>
+                </div>
+                <div class="custom-inline-field">
+                  <span>Atau atur sendiri:</span>
+                  <input type="number" id="input-custom-count" class="text-input text-input-sm tabular" min="1" max="100" value="10" inputmode="numeric">
+                  <span class="unit-label">soal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start CTA -->
+          <div class="setup-cta-wrap">
+            <p id="setup-error" class="setup-error hidden" role="alert"></p>
+            <button type="button" class="btn btn-primary-lg" id="btn-start-game">
+              Mulai Permainan!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: GAMEPLAY -->
+      <section id="view-play" class="view view-play" aria-label="Permainan Berhitung">
+        <!-- Full-width green timer bar at the very top -->
+        <div class="timer-panel">
+          <div class="timer-track" role="progressbar" aria-label="Sisa waktu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="timer-progressbar">
+            <div class="timer-fill" id="timer-bar-fill"></div>
+          </div>
+          <div class="timer-meta">
+            <span class="timer-label">Sisa waktu</span>
+            <span id="timer-seconds" class="timer-seconds tabular">10,0 dtk</span>
+          </div>
+        </div>
+
+        <div class="play-hud">
+          <span id="play-progress" class="hud-pill hud-progress tabular">Soal 1 / 10</span>
+          <div class="hud-scores">
+            <span class="hud-pill hud-correct tabular" id="hud-correct">✓ 0</span>
+            <span class="hud-pill hud-wrong tabular" id="hud-wrong">✕ 0</span>
+          </div>
+          <button type="button" class="btn-exit" id="btn-exit-game">Keluar</button>
+        </div>
+
+        <div class="play-card">
+          <span id="play-mode-badge" class="play-mode-badge">Perkalian</span>
+          <div id="question-expression" class="question-expression tabular" aria-live="polite">
+            7 × 8 = ?
+          </div>
+
+          <form id="answer-form" class="answer-form" novalidate>
+            <label for="answer-input" class="sr-only">Ketik jawabanmu</label>
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input tabular"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="?"
+            >
+            <button type="submit" class="btn btn-green-submit" id="btn-submit-answer">Jawab</button>
+          </form>
+
+          <p class="answer-hint">Ketik jawaban lalu tekan <kbd>Enter</kbd> untuk lanjut ke soal berikutnya</p>
+        </div>
+
+        <!-- Built-in tactile keypad for mobile / Android -->
+        <div id="mobile-keypad" class="mobile-keypad" aria-label="Keypad angka">
+          <button type="button" class="keypad-btn tabular" data-key="1">1</button>
+          <button type="button" class="keypad-btn tabular" data-key="2">2</button>
+          <button type="button" class="keypad-btn tabular" data-key="3">3</button>
+          <button type="button" class="keypad-btn tabular" data-key="4">4</button>
+          <button type="button" class="keypad-btn tabular" data-key="5">5</button>
+          <button type="button" class="keypad-btn tabular" data-key="6">6</button>
+          <button type="button" class="keypad-btn tabular" data-key="7">7</button>
+          <button type="button" class="keypad-btn tabular" data-key="8">8</button>
+          <button type="button" class="keypad-btn tabular" data-key="9">9</button>
+          <button type="button" class="keypad-btn keypad-btn-backspace" data-key="backspace" aria-label="Hapus angka">⌫</button>
+          <button type="button" class="keypad-btn tabular" data-key="0">0</button>
+          <button type="button" class="keypad-btn keypad-btn-submit" data-key="submit">Jawab ↵</button>
+        </div>
+      </section>
+
+      <!-- VIEW 5: RESULTS -->
+      <section id="view-results" class="view" aria-label="Statistik Hasil Tes">
+        <div class="results-hero">
+          <div id="results-badge" class="results-badge">Selesai!</div>
+          <h1 id="results-title">Bagus sekali!</h1>
+          <p id="results-subtitle">Berikut ringkasan hasil latihanmu barusan.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-correct">
+            <span class="stat-label">Benar</span>
+            <span id="stat-correct-val" class="stat-value tabular">0</span>
+          </div>
+          <div class="stat-card stat-wrong">
+            <span class="stat-label">Salah</span>
+            <span id="stat-wrong-val" class="stat-value tabular">0</span>
+          </div>
+          <div class="stat-card stat-accuracy">
+            <span class="stat-label">Akurasi</span>
+            <span id="stat-accuracy-val" class="stat-value tabular">0%</span>
+          </div>
+          <div class="stat-card stat-time">
+            <span class="stat-label">Rata-rata Waktu</span>
+            <span id="stat-avgtime-val" class="stat-value tabular">0,0 dtk</span>
+          </div>
+        </div>
+
+        <!-- Line Chart -->
+        <div class="panel-card chart-card" id="results-chart-section">
+          <div class="chart-header">
+            <div>
+              <h2>Diagram Garis Hasil Soal</h2>
+              <p>Soal yang salah ditandai dengan label merah di bagian bawah diagram.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Mode diagram">
+              <button type="button" class="seg-btn is-active" data-chart-mode="status" role="tab" aria-selected="true">Benar / Salah</button>
+              <button type="button" class="seg-btn" data-chart-mode="time" role="tab" aria-selected="false">Waktu Jawab</button>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot dot-green"></span> Benar</span>
+            <span class="legend-item"><span class="legend-dot dot-red"></span> Salah / Waktu habis</span>
+          </div>
+
+          <div class="chart-scroll-wrap" id="chart-scroll-wrap">
+            <div id="results-chart-container" class="chart-container"></div>
+          </div>
+
+          <p id="chart-all-correct-note" class="all-correct-note hidden">
+            Hebat! Semua soal berhasil dijawab dengan benar. Tidak ada soal yang salah!
+          </p>
+        </div>
+
+        <!-- Breakdown Table -->
+        <div class="panel-card breakdown-card">
+          <div class="breakdown-header">
+            <h2>Rincian Jawaban</h2>
+            <div class="segmented-control" role="tablist" aria-label="Filter rincian soal">
+              <button type="button" class="seg-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="seg-btn" data-filter="wrong" role="tab" aria-selected="false">Salah Saja</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="breakdown-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Soal</th>
+                  <th>Jawabanmu</th>
+                  <th>Jawaban Benar</th>
+                  <th>Waktu</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+            </table>
+          </div>
+          <p id="breakdown-empty" class="breakdown-empty hidden">Tidak ada soal pada filter ini.</p>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-coral hidden" id="btn-retry-wrong">Ulangi Soal yang Salah</button>
+          <button type="button" class="btn btn-primary" id="btn-play-again">Main Lagi</button>
+          <button type="button" class="btn btn-secondary" id="btn-edit-setup">Ubah Pengaturan</button>
+          <button type="button" class="btn btn-ghost" id="btn-results-home">Kembali ke Beranda</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- POP-UP MODAL: TABEL PERKALIAN -->
+  <div id="modal-table" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-table-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modal-table-title" class="tabular">Perkalian 5</h2>
+          <p>Hasil perkalian 1 sampai 10</p>
+        </div>
+        <div class="modal-nav-controls">
+          <button type="button" class="modal-step-btn" id="btn-modal-prev" aria-label="Angka sebelumnya" title="Angka sebelumnya">−1</button>
+          <button type="button" class="modal-step-btn" id="btn-modal-next" aria-label="Angka berikutnya" title="Angka berikutnya">+1</button>
+          <button type="button" class="modal-close-btn" id="btn-modal-close" aria-label="Tutup pop-up">×</button>
+        </div>
+      </div>
+
+      <div id="modal-table-body" class="modal-table-grid tabular"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btn-modal-practice">Latih Perkalian Ini</button>
+        <button type="button" class="btn btn-secondary" id="btn-modal-close-footer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN GREEN / RED FEEDBACK OVERLAY -->
+  <div id="screen-flash" class="screen-flash hidden" aria-live="assertive" role="status">
+    <div class="flash-content">
+      <div id="flash-icon" class="flash-icon">✓</div>
+      <div id="flash-title" class="flash-title">Benar!</div>
+      <div id="flash-detail" class="flash-detail tabular"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOOLTIP FOR CHART -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
